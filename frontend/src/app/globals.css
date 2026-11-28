@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-white; }
+  ::selection { background: #D000003a; }
+}
+
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-white shadow-panel; }
+  .th { @apply px-4 py-3 text-left text-xs font-bold text-ink-soft; }
+  .td { @apply px-4 py-3 text-sm; }
+  /* Active sidebar item: a red bar on the left edge, drawn inside the box so the layout does not move. */
+  nav[aria-label="Main"] a[aria-current="page"],
+  nav[aria-label="Main"] > a.bg-teal-50 { box-shadow: inset 3px 0 0 0 theme("colors.teal.DEFAULT"); }
+}
+
+@keyframes activity-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+.activity-bar { animation: activity-slide 1.1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

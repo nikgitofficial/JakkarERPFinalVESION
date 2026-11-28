@@ -1,0 +1,12 @@
+export const peso = (n: number) => `₱${(n ?? 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const parts = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return { y, m, d: dd, dow: new Date(Date.UTC(y, m - 1, dd)).getUTCDay() }; };
+export const shortDate = (d: string) => { const p = parts(d); return `${MONTHS[p.m - 1]} ${p.d}, ${p.y}`; };
+export const longDate = (d: string) => { const p = parts(d); return `${DOW[p.dow]}, ${MONTHS[p.m - 1]} ${p.d}, ${p.y}`; };
+export const dayLabel = (d: string) => { const p = parts(d); return { dow: DOW[p.dow], num: p.d }; };
+export const range = (a: string, b: string) => (a === b ? shortDate(a) : `${shortDate(a)} – ${shortDate(b)}`);
+export const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+export const monthLabel = (m: string) => { const [y, mm] = m.split('-').map(Number); return `${['January','February','March','April','May','June','July','August','September','October','November','December'][mm - 1]} ${y}`; };
+export const addMonths = (m: string, n: number) => { const [y, mm] = m.split('-').map(Number); const d = new Date(Date.UTC(y, mm - 1 + n, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+export const time12 = (t: string | null) => { if (!t) return '—'; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };

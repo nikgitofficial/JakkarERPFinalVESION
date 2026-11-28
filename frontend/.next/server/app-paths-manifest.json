@@ -1,0 +1,9 @@
+{
+  "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/(app)/hr/payroll/page": "app/(app)/hr/payroll/page.js",
+  "/(app)/hr/time-logs/page": "app/(app)/hr/time-logs/page.js",
+  "/(app)/inventory/page": "app/(app)/inventory/page.js",
+  "/(app)/hr/employees/page": "app/(app)/hr/employees/page.js",
+  "/(app)/docs/[type]/page": "app/(app)/docs/[type]/page.js",
+  "/(app)/pricing/page": "app/(app)/pricing/page.js"
+}
